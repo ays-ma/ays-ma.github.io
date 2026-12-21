@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Rivage Kénitra démo</title>
+<meta name="description" content="Site vitrine de démonstration pour un café fictif à Kénitra, au Maroc. On y voit le menu avec les prix en dirhams, les horaires, l'adresse et des boutons d'appel et WhatsApp. Style sombre couleur espresso avec accent safran, comme une petite landing page de restaurant ou de café.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Cairo:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#1b120e);--ink:light-dark(#22150f,#f6ece2);--esp:#2a1a14;--sun:#f2a516;--sea:#1f6f8b;--card:light-dark(#fff,#261a15);--mute:light-dark(#6b574b,#bfa999)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+a{color:inherit}.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 16px Outfit,sans-serif}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--sun);color:#22150f;text-align:center;font-size:13px;padding:6px 12px;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--esp);color:#f6ece2}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+nav b{font-size:20px;font-weight:800}nav b span{color:var(--sun)}
+nav .links{display:flex;gap:18px;font-size:15px}nav .links a{text-decoration:none;opacity:.85}
+@media(max-width:560px){nav .links a:not(:last-child){display:none}}
+</style>
+<div class="demo">Site de démonstration — commerce fictif</div>
+<nav><div class="wrap"><b>Café <span>Rivage</span></b><div class="links"><a href="#menu">Menu</a><a href="#horaires">Horaires</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{background:var(--esp);color:#f6ece2;padding:34px 0 50px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(36px,7vw,58px)}.hero h1 em{font-style:normal;color:var(--sun)}
+.ar{font-family:Cairo,sans-serif;font-size:22px;color:var(--sun);margin:12px 0 6px}
+.hero p{color:#d9c6b6;max-width:30em;margin:0 0 22px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.b1{background:var(--sun);color:#22150f}.b2{background:#25d366;color:#08311a}.b3{background:transparent;color:#f6ece2;box-shadow:inset 0 0 0 2px #f6ece255}
+.art svg{width:100%;height:auto;display:block}
+.steam path{animation:up 3.2s ease-in-out infinite}.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes up{0%{opacity:0;transform:translateY(10px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-16px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:380px;margin:0 auto}}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<h1>Le café du matin,<br><em>face au Sebou.</em></h1>
+<div class="ar" dir="rtl">قهوة، أتاي وفطور مغربي</div>
+<p>Espresso serré, thé à la menthe, msemen chaud et jus frais. Terrasse ombragée et Wi-Fi gratuit, en plein centre de Kénitra.</p>
+<div class="acts">
+<a class="btn b1" href="#menu">Voir le menu</a>
+<a class="btn b2" href="#contact">WhatsApp</a>
+<a class="btn b3" href="https://www.google.com/maps/search/?api=1&query=K%C3%A9nitra%20centre" target="_blank" rel="noopener">Itinéraire</a>
+</div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 420 340">
+<circle cx="230" cy="170" r="150" fill="#3a251c"/>
+<circle cx="230" cy="170" r="150" fill="none" stroke="#f2a516" stroke-width="2" stroke-dasharray="4 10" opacity=".5"/>
+<ellipse cx="200" cy="292" rx="140" ry="16" fill="#1b120e"/>
+<ellipse cx="200" cy="282" rx="118" ry="20" fill="#f6ece2"/>
+<ellipse cx="200" cy="278" rx="92" ry="12" fill="#e3d4c4"/>
+<path d="M110 150h180l-16 112a26 26 0 0 1-26 22H152a26 26 0 0 1-26-22z" fill="#f6ece2"/>
+<path d="M290 172c40 0 46 64-8 68" fill="none" stroke="#f6ece2" stroke-width="16" stroke-linecap="round"/>
+<ellipse cx="200" cy="150" rx="90" ry="16" fill="#5b3725"/>
+<ellipse cx="200" cy="148" rx="72" ry="10" fill="#8a5a3c"/>
+<path d="M176 148c10-8 38-8 48 0c-10 6-38 6-48 0z" fill="#c99a6e"/>
+<rect x="110" y="196" width="180" height="10" fill="#f2a516"/>
+<g class="steam" fill="none" stroke="#f6ece2" stroke-width="6" stroke-linecap="round" opacity=".7">
+<path d="M170 120c-14-18 14-28 0-48"/><path d="M200 116c-14-18 14-28 0-50"/><path d="M230 120c-14-18 14-28 0-48"/>
+</g>
+<g transform="translate(318 200)">
+<path d="M0 0h44l-6 78H6z" fill="#1f6f8b" opacity=".9"/>
+<path d="M4 22h36l-4 52H8z" fill="#b5651d" opacity=".9"/>
+<path d="M14 18c4-10 14-10 18-2c-8 0-12 2-18 2z" fill="#3fa34d"/>
+</g>
+</svg>
+</div>
+</div></header>
+
+<style>
+#menu{padding:56px 0}
+#menu h2,#horaires h2,#contact h2{font-size:clamp(30px,5vw,42px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 22px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--esp);background:transparent;color:var(--ink);font:600 15px Outfit,sans-serif;cursor:pointer}
+:root:not([data-theme=light]) .tabs button{border-color:light-dark(var(--esp),#5b3f31)}
+.tabs button[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:#22150f}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.it{background:var(--card);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;gap:14px;align-items:baseline;box-shadow:0 1px 0 #0001}
+.it h3{margin:0;font-size:17px}.it p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.pr{font-weight:800;color:var(--sea);white-space:nowrap;font-size:18px}
+:root:not([data-theme=light]) .pr{color:light-dark(var(--sea),var(--sun))}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<section id="menu"><div class="wrap">
+<h2>Le menu</h2>
+<p class="sub">Prix en dirhams, service compris.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="items" id="items"></div>
+<p class="note">Menu et prix d'exemple.</p>
+</div></section>
+
+<style>
+#horaires{background:var(--sea);color:#fff;padding:56px 0}
+#horaires .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:start}
+.hrs{display:grid;gap:8px}
+.hr{display:flex;justify-content:space-between;background:#ffffff1a;border-radius:12px;padding:12px 16px;font-size:17px}
+.hr.today{background:var(--sun);color:#22150f;font-weight:800}
+.open{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:#ffffff26;font-weight:600}
+@media(max-width:700px){#horaires .wrap{grid-template-columns:1fr}}
+</style>
+<section id="horaires"><div class="wrap">
+<div><h2>Horaires</h2><p>Ouvert 7 jours sur 7, petit-déjeuner servi jusqu'à 12h.</p><span class="open" id="open"></span></div>
+<div class="hrs" id="hrs"></div>
+</div></section>
+
+<style>
+#contact{padding:56px 0 40px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
+.cc{background:var(--card);border-radius:14px;padding:18px}
+.cc small{color:var(--mute);display:block;margin-bottom:4px}.cc strong{font-size:19px}
+footer{background:var(--esp);color:#d9c6b6;text-align:center;padding:22px 16px;font-size:14px}
+</style>
+<section id="contact"><div class="wrap">
+<h2>Venir nous voir</h2>
+<p class="sub">Réservez une table ou commandez à emporter par téléphone ou WhatsApp.</p>
+<div class="cg">
+<div class="cc"><small>Adresse</small><strong>Centre-ville, Kénitra</strong></div>
+<div class="cc"><small>Téléphone / WhatsApp</small><strong>06 00 00 00 00</strong></div>
+<div class="cc"><small>Terrasse</small><strong>40 places, Wi-Fi gratuit</strong></div>
+</div>
+<p class="note">Adresse et numéro d'exemple, remplacés par ceux du vrai commerce.</p>
+</div></section>
+<footer>© Café Rivage — site de démonstration</footer>
+
+<script>
+{
+const M={
+"Cafés":[["Espresso","Serré, à l'italienne",10],["Café noir","Grande tasse",10],["Nus-nus","Moitié café, moitié lait",12],["Cappuccino","Mousse de lait onctueuse",15],["Café crème","Lait chaud",13]],
+"Thés":[["Thé à la menthe","Théière pour 2",15],["Thé à l'absinthe (chiba)","En saison",15],["Verveine","Louiza",12],["Lait chaud aux épices","Cannelle et gingembre",14]],
+"Petit-déj":[["Petit-déj marocain","Msemen, harcha, miel, amlou, thé",35],["Petit-déj complet","Omelette, khlii, olives, pain, jus",45],["Msemen au miel","Chaud, fait maison",12],["Baghrir","Beurre et miel",12]],
+"Jus & crêpes":[["Jus d'orange","Pressé minute",15],["Panaché","Fruits de saison",20],["Avocat-dattes","Lait, avocat, dattes",22],["Crêpe Nutella","Banane en option",20]]
+};
+const tabs=document.getElementById('tabs'),items=document.getElementById('items');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(k){
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  items.innerHTML=M[k].map(([n,d,p])=>`<div class="it"><div><h3>${esc(n)}</h3><p>${esc(d)}</p></div><span class="pr">${p} DH</span></div>`).join('');
+}
+tabs.innerHTML=Object.keys(M).map(k=>`<button role="tab" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+show('Cafés');
+
+const days=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const H={0:[8,23],1:[6.5,23],2:[6.5,23],3:[6.5,23],4:[6.5,23],5:[6.5,23.5],6:[7,23.5]};
+const f=h=>`${Math.floor(h)}h${h%1?String(Math.round(h%1*60)).padStart(2,'0'):'00'}`;
+const now=new Date(),d=now.getDay();
+const order=[1,2,3,4,5,6,0];
+document.getElementById('hrs').innerHTML=order.map(i=>`<div class="hr${i===d?' today':''}"><span>${days[i]}</span><span>${f(H[i][0])} – ${f(H[i][1])}</span></div>`).join('');
+const t=now.getHours()+now.getMinutes()/60,[a,b]=H[d];
+document.getElementById('open').textContent=(t>=a&&t<b)?"Ouvert maintenant":"Fermé pour le moment";
+}
+</script>
+</body>
+</html>
