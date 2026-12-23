@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#ff7a00;--bg:#f4f5f7;--card:#fff;--ink:#0f1b2d;--mut:#6b7280;--line:#e5e7eb}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:30px}
+.demo{background:#000;color:#fff;font-size:11px;text-align:center;padding:6px}.demo b{color:var(--a)}
+header{background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:sticky;top:0;z-index:5}
+.lg{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.2px}
+.lg i{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-style:normal;font-size:16px}
+.lang{font-size:12px;font-weight:700;color:#9aa4b2}.lang b{color:#fff}
+.hero{background:var(--ink);color:#fff;padding:22px 18px 70px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%)}
+.rt{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.08);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:600}
+.rt span{color:#ffd166}
+h1{font-size:33px;line-height:1.08;margin:14px 0 8px;letter-spacing:-.8px;font-weight:800}
+.hero p{color:#c3cad6;font-size:14.5px;line-height:1.5}
+.bk{background:var(--card);margin:-52px 14px 0;border-radius:22px;padding:16px;position:relative;z-index:2;box-shadow:0 18px 40px rgba(15,27,45,.12)}
+.lab{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.8px;margin:4px 0 8px}
+.row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.row button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:9px 11px;font-family:inherit;font-weight:700;font-size:13px;color:var(--ink)}
+.row button small{display:block;font-weight:500;font-size:10.5px;color:var(--mut)}
+.row button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.row button.on small{color:#c3cad6}
+.row button.mid{background:#e8ebf0}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--mut);font-weight:600}.sum b{color:var(--ink)}
+.cta{width:100%;border:0;border-radius:15px;padding:15px;font-family:inherit;font-weight:800;font-size:15.5px;background:var(--a);color:#fff;margin-top:12px}
+.perks{display:flex;gap:8px;padding:16px 14px 0;overflow-x:auto;scrollbar-width:none}
+.perks div{flex:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:700}
+h2{font-size:23px;font-weight:800;letter-spacing:-.4px;margin:24px 18px 2px}.sub{color:var(--mut);font-size:13px;margin:0 18px 12px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:0 14px 12px;overflow:hidden;transition:.25s}
+.car.sel{box-shadow:0 0 0 2px var(--ink)}
+.pic{height:128px;background:linear-gradient(180deg,#eef1f5,#fff);display:grid;place-items:center;position:relative}
+.pic svg{width:230px}.tag{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:4px 9px}
+.cb{padding:12px 14px 14px}.cn{display:flex;justify-content:space-between;align-items:flex-start}
+.cn b{font-size:17px}.cn small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+.pr{text-align:right;font-weight:800;font-size:18px}.pr small{font-size:11px;color:var(--mut);font-weight:600}
+.sp{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}.sp span{background:var(--bg);border-radius:9px;padding:5px 8px;font-size:11.5px;font-weight:600;color:#374151}
+.ch{width:100%;border:0;border-radius:13px;padding:12px;font-family:inherit;font-weight:800;font-size:14px;background:var(--a);color:#fff}
+.info{margin:22px 14px 0;background:var(--ink);color:#fff;border-radius:22px;padding:18px}
+.info h3{font-size:17px;margin-bottom:10px}.info div{display:flex;gap:10px;font-size:13.5px;padding:6px 0;color:#d6dbe4}
+.rev{margin:14px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;font-size:15px;line-height:1.45;font-weight:600}.rev small{display:block;color:var(--mut);font-weight:500;font-size:12px;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:11px;margin-top:20px}
+.sheet{position:fixed;inset:0;background:rgba(15,27,45,.5);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:.3s;z-index:20}
+.sheet.open{opacity:1;pointer-events:auto}.pan{background:var(--bg);width:100%;border-radius:26px 26px 0 0;padding:20px 16px 24px;transform:translateY(40px);transition:.3s;max-height:92%;overflow:auto}.sheet.open .pan{transform:none}
+.pan h4{font-size:21px;font-weight:800;margin-bottom:10px}
+.ln{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px dashed var(--line)}.ln b{font-weight:700}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin:12px 0 6px}
+.pan input{width:100%;border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px;font-size:15px;margin-top:8px;font-family:inherit}
+.msg{background:#dcf8c6;border-radius:16px 16px 4px 16px;padding:13px;font-size:13.5px;line-height:1.5;white-space:pre-line;margin:8px 0 12px;color:#111}
+.wa{width:100%;border:0;border-radius:15px;padding:15px;font-family:inherit;font-weight:800;font-size:15.5px;background:#25d366;color:#fff}
+</style></head><body>
+<div class="demo">Exemple de site créé pour <b id="dn"></b> par AYS · Digital Services</div>
+<header><div class="lg"><i>🚗</i><span id="nm"></span></div><div class="lang"><b>FR</b> · EN</div></header>
+<section class="hero"><span class="rt"><span>🚗</span> Réservation en 1 minute</span><h1 id="h1"></h1><p id="lead"></p></section>
+<div class="bk">
+ <div class="lab">Prise en charge</div><div class="row" id="pl"></div>
+ <div class="lab" style="margin-top:12px">Départ → Retour</div><div class="row" id="dt"></div>
+ <div class="sum"><span id="ds">Choisissez vos dates</span><b id="nd"></b></div>
+ <button class="cta" id="go">Voir les voitures disponibles</button>
+</div>
+<div class="perks"><div>🕐 Ouvert 24h/24</div><div>💬 Réponse rapide WhatsApp</div><div>🧼 Voitures propres</div><div>📄 Contrat clair</div></div>
+<h2 id="cars">Nos voitures</h2><p class="sub">Prix par jour · exemples</p><div id="list"></div>
+<div class="rev" id="rv"></div>
+<div class="info"><h3 id="in"></h3><div>📍 <span id="ad"></span></div><div>🕐 Ouvert 24h/24, 7j/7</div><div>📄 Permis de conduire + pièce d'identité</div><div>💬 Réservation et questions sur WhatsApp</div></div>
+<footer>Site réalisé par AYS · Digital Services</footer>
+<div class="sheet" id="sh"><div class="pan" id="pan"></div></div>
+<script>
+const C={"name": "Atlas Rent Car", "a": "#ff7a00", "h1": "Votre voiture au Maroc, réservée en 1 minute.", "lead": "Choisissez vos dates et votre voiture : livraison à l'aéroport ou à votre hôtel.", "places": ["Aéroport", "Agence", "Livraison hôtel"], "addr": "Marrakech", "quote": "", "cars": [{"n": "Kia Picanto", "cat": "Citadine", "p": 250, "col": "#e11d48", "suv": false, "sp": ["Automatique", "Essence", "4 places", "Clim"]}, {"n": "Dacia Sandero", "cat": "Économique", "p": 250, "col": "#9ca3af", "suv": false, "sp": ["Manuelle", "Diesel", "5 places", "Clim"]}, {"n": "Renault Clio 5", "cat": "Compacte", "p": 300, "col": "#e8ecf1", "suv": false, "sp": ["Manuelle", "Diesel", "5 places", "Clim"]}, {"n": "Peugeot 208", "cat": "Compacte", "p": 350, "col": "#1e3a8a", "suv": false, "sp": ["Automatique", "Essence", "5 places", "Clim"]}, {"n": "Dacia Duster", "cat": "SUV", "p": 400, "col": "#374151", "suv": true, "sp": ["Manuelle", "Diesel", "5 places", "4x2"]}]},$=s=>document.querySelector(s);
+document.documentElement.style.setProperty('--a',C.a);
+$('#dn').textContent=C.name;$('#nm').textContent=C.name;$('#h1').innerHTML=C.h1;$('#lead').textContent=C.lead;$('#ad').textContent=C.addr;$('#in').textContent=C.name;
+$('#rv').remove();
+const P=C.places;let pl=P[0],d1=null,d2=null,car=null;
+$('#pl').innerHTML=P.map((p,i)=>`<button class="${i?'':'on'}" data-p="${i}">${p}</button>`).join('');
+const D=[['Mar','23'],['Mer','24'],['Jeu','25'],['Ven','26'],['Sam','27'],['Dim','28'],['Lun','29'],['Mar','30'],['Mer','31']];
+$('#dt').innerHTML=D.map((d,i)=>`<button data-d="${i}">${d[0]}<small>${d[1]} déc</small></button>`).join('');
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-p]').forEach(x=>x.classList.remove('on'));b.classList.add('on');pl=P[b.dataset.p]});
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(d1===null||d2!==null||i<=d1){d1=i;d2=null}else d2=i;paint()});
+function nd(){return d2===null?0:d2-d1}
+function lbl(i){return D[i][0]+' '+D[i][1]+' déc'}
+function paint(){document.querySelectorAll('[data-d]').forEach(b=>{const i=+b.dataset.d;b.classList.toggle('on',i===d1||i===d2);b.classList.toggle('mid',d2!==null&&i>d1&&i<d2)});
+ $('#ds').textContent=d1===null?'Choisissez vos dates':d2===null?'Départ : '+lbl(d1)+' · choisissez le retour':lbl(d1)+' → '+lbl(d2);$('#nd').textContent=nd()?nd()+' jours':''}
+$('#go').onclick=()=>scrollTo({top:$('#cars').offsetTop-70,behavior:'smooth'});
+function svg(c,suv){return suv?`<svg viewBox="0 0 240 100"><ellipse cx="120" cy="90" rx="105" ry="6" fill="#0001"/><path d="M18 70 L22 50 Q26 40 40 38 L70 36 L95 18 Q100 14 110 14 L170 14 Q180 14 186 20 L205 38 Q222 40 224 52 L226 70 Q226 76 220 76 L24 76 Q18 76 18 70Z" fill="${c}" stroke="#0003" stroke-width="1.5"/><path d="M100 22 L84 37 L135 37 L135 22Z M142 22 L142 37 L196 37 L180 22Z" fill="#cfe2f3" opacity=".9"/><rect x="18" y="56" width="208" height="5" fill="#0002"/><circle cx="62" cy="76" r="15" fill="#1f2937"/><circle cx="62" cy="76" r="7" fill="#9ca3af"/><circle cx="182" cy="76" r="15" fill="#1f2937"/><circle cx="182" cy="76" r="7" fill="#9ca3af"/></svg>`
+:`<svg viewBox="0 0 240 100"><ellipse cx="120" cy="90" rx="100" ry="6" fill="#0001"/><path d="M22 70 L26 54 Q30 46 44 44 L78 40 L104 24 Q110 20 120 20 L160 20 Q172 20 180 28 L198 42 Q216 44 218 56 L220 70 Q220 76 214 76 L28 76 Q22 76 22 70Z" fill="${c}" stroke="#0003" stroke-width="1.5"/><path d="M108 28 L90 41 L138 41 L138 28Z M145 28 L145 41 L190 41 L174 28Z" fill="#cfe2f3" opacity=".9"/><rect x="22" y="58" width="198" height="4" fill="#0002"/><circle cx="66" cy="76" r="14" fill="#1f2937"/><circle cx="66" cy="76" r="6.5" fill="#9ca3af"/><circle cx="178" cy="76" r="14" fill="#1f2937"/><circle cx="178" cy="76" r="6.5" fill="#9ca3af"/></svg>`}
+$('#list').innerHTML=C.cars.map((c,i)=>`<div class="car" id="c${i}"><div class="pic"><span class="tag">${c.cat}</span>${svg(c.col,c.suv)}</div><div class="cb"><div class="cn"><div><b>${c.n}</b><small>ou similaire</small></div><div class="pr">${c.p} DH<small> /jour</small></div></div><div class="sp">${c.sp.map(s=>`<span>${s}</span>`).join('')}</div><button class="ch" data-c="${i}">Choisir cette voiture</button></div></div>`).join('');
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{car=C.cars[b.dataset.c];document.querySelectorAll('.car').forEach(x=>x.classList.remove('sel'));$('#c'+b.dataset.c).classList.add('sel');open(0)});
+$('#sh').onclick=e=>{if(e.target.id=='sh')$('#sh').classList.remove('open')};
+function open(s){const n=nd()||1,t=n*car.p;let h;
+ if(!s)h=`<h4>Votre réservation</h4><div class="ln"><span>Voiture</span><b>${car.n}</b></div><div class="ln"><span>Départ</span><b>${d1!==null?lbl(d1):'—'}</b></div><div class="ln"><span>Retour</span><b>${d2!==null?lbl(d2):'—'}</b></div><div class="ln"><span>Prise en charge</span><b>${pl}</b></div><div class="ln"><span>Prix</span><b>${n} j × ${car.p} DH</b></div><div class="tot"><span>Total</span><span>${t} DH</span></div><input id="who" placeholder="Votre nom"><button class="cta" id="nx">Continuer</button>`;
+ else h=`<h4>Votre message</h4><div class="lab">Envoyé à ${C.name} sur WhatsApp</div><div class="msg">Bonjour ${C.name} 👋\nJe voudrais réserver :\n🚗 ${car.n}\n📅 Du ${lbl(d1)} au ${lbl(d2)} (${n} jours)\n📍 Prise en charge : ${pl}\n💰 Total : ${t} DH\nNom : ${C._w||''}</div><button class="wa">Envoyer sur WhatsApp</button>`;
+ $('#pan').innerHTML=h;$('#sh').classList.add('open');const x=$('#nx');if(x)x.onclick=()=>{C._w=$('#who').value;open(1)}}
+</script></body></html>

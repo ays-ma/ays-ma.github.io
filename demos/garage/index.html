@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--a:#c0392b;--a2:#fbe9e7;--ink:#1b1b1f;--mut:#6b6b74;--bg:#faf7f2;--card:#fff;--line:#ece6dc}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:90px}
+.demo{background:var(--ink);color:#fff;font-size:11px;text-align:center;padding:6px;letter-spacing:.3px}
+.demo b{color:#f2a516}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;top:0;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:800;font-size:19px}
+.mk{width:34px;height:34px;border-radius:10px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:18px}
+.wa{background:#25d366;color:#fff;border:0;border-radius:99px;padding:9px 14px;font-weight:700;font-size:13px}
+.hero{padding:26px 18px 8px}
+.kick{display:inline-block;background:var(--a2);color:var(--a);font-weight:700;font-size:12px;padding:6px 11px;border-radius:99px}
+h1{font-family:Fraunces,serif;font-size:38px;line-height:1.02;margin:14px 0 10px;letter-spacing:-.5px}
+h1 em{font-style:italic;color:var(--a)}
+.lead{color:var(--mut);font-size:15px;line-height:1.5}
+.chips{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:12.5px;font-weight:600}
+.chip span{color:var(--a)}
+.cta{display:flex;gap:10px;margin-top:18px}.cta button{flex:1;border:0;border-radius:16px;padding:15px;font-weight:700;font-size:15px}
+.p1{background:var(--ink);color:#fff}.p2{background:var(--card);border:1px solid var(--line)!important;color:var(--ink)}
+h2{font-family:Fraunces,serif;font-size:26px;margin:30px 18px 4px}
+.sub{color:var(--mut);font-size:13px;margin:0 18px 12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 10px;scrollbar-width:none;position:sticky;top:63px;background:var(--bg);z-index:4}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 15px;font-weight:600;font-size:13px;white-space:nowrap;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cat{margin:12px 18px 0}.cat h3{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--mut);margin:14px 0 8px}
+.it{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:9px;transition:.25s}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--a2);display:grid;place-items:center;font-size:27px;flex:none}
+.it .n{flex:1}.it b{font-size:15px;display:block}.it small{color:var(--mut);font-size:12px}
+.pr{font-weight:700;font-size:14px;margin-right:4px;white-space:nowrap}.pr i{font-style:normal;font-size:10px;color:var(--mut);display:block;text-align:right;font-weight:500}
+.add{width:38px;height:38px;border-radius:12px;border:0;background:var(--a);color:#fff;font-size:22px;font-weight:600;flex:none}
+.it.sel{border-color:var(--a);box-shadow:0 0 0 2px var(--a2)}
+.ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:15px}
+.it.sel .ck{background:var(--a);border-color:var(--a)}
+.days,.slots{display:flex;gap:8px;overflow-x:auto;padding:0 18px 6px;scrollbar-width:none}
+.slots{flex-wrap:wrap}
+.days button,.slots button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 13px;font-weight:600;font-size:13px;color:var(--ink);flex:none}
+.days button small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.days button.on,.slots button.on{background:var(--a);border-color:var(--a);color:#fff}.days button.on small{color:#fff}
+.inp{margin:12px 18px 0}.inp input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;font-size:15px;font-family:inherit}
+.bar{position:fixed;left:12px;right:12px;bottom:14px;background:var(--ink);color:#fff;border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;transform:translateY(130%);transition:.35s;z-index:9;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.bar.show{transform:none}.bar span{background:var(--a);border-radius:99px;padding:2px 9px;margin-left:6px;font-size:12px}
+.sheet{position:fixed;inset:0;background:rgba(20,20,25,.45);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:.3s;z-index:20}
+.sheet.open{opacity:1;pointer-events:auto}
+.pan{background:var(--bg);width:100%;border-radius:26px 26px 0 0;padding:20px 18px 26px;max-height:92%;overflow:auto;transform:translateY(40px);transition:.3s}
+.sheet.open .pan{transform:none}
+.pan h4{font-family:Fraunces,serif;font-size:24px;margin-bottom:12px}
+.ln{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:12px 0}
+.seg{display:flex;gap:6px;background:#efe9df;border-radius:14px;padding:4px;margin:8px 0}
+.seg button{flex:1;border:0;background:none;border-radius:11px;padding:10px 4px;font-weight:600;font-size:13px;color:var(--ink)}
+.seg button.on{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.pan input{width:100%;border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px;font-size:15px;margin-top:8px;font-family:inherit}
+.msg{background:#dcf8c6;border-radius:16px 16px 4px 16px;padding:13px 14px;font-size:13.5px;line-height:1.5;white-space:pre-line;margin:6px 0 14px;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.lab{font-size:12px;color:var(--mut);font-weight:600;margin-top:10px}
+.go{width:100%;border:0;border-radius:16px;padding:16px;font-weight:800;font-size:16px;background:#25d366;color:#fff;margin-top:8px}
+.go.dk{background:var(--ink)}
+.info{margin:28px 18px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.info div{display:flex;gap:10px;font-size:14px;padding:7px 0}.info div b{min-width:22px}
+.rev{margin:0 18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.rev q{font-family:Fraunces,serif;font-size:18px;line-height:1.35;display:block}.rev small{color:var(--mut);display:block;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:11px;margin:24px 0 10px}
+</style></head><body>
+<div class="demo">Exemple de site créé pour <b id="dn"></b> par AYS · Digital Services</div>
+<header><div class="logo"><div class="mk" id="mk"></div><span id="nm"></span></div><button class="wa">WhatsApp</button></header>
+<section class="hero"><span class="kick" id="kick"></span><h1 id="h1"></h1><p class="lead" id="lead"></p>
+<div class="chips" id="chips"></div><div class="cta"><button class="p1" id="c1"></button><button class="p2">📍 Itinéraire</button></div></section>
+<div id="main"></div>
+<div id="revs"><h2>Ils en parlent</h2><p class="sub">Avis Google</p><div class="rev"><q id="rq"></q><small id="rs"></small></div></div>
+<div class="info" id="info"></div>
+<footer>Site réalisé par AYS · Digital Services</footer>
+<div class="bar" id="bar"><div id="bl"></div><div id="br"></div></div>
+<div class="sheet" id="sheet"><div class="pan" id="pan"></div></div>
+<script>
+const C={"name": "Garage Atlas", "short": "Garage Atlas", "mode": "svc", "a": "#1e5aa8", "a2": "#e3edf9", "mk": "🔧", "kick": "Garage · Kénitra", "h1": "Votre voiture entre <em>de bonnes mains.</em>", "lead": "Vidange, parallélisme, diagnostic : réservez votre passage et recevez votre devis sur WhatsApp.", "rating": "5,0", "reviews": 66, "hoursShort": "Lun–Sam · dès 8h30", "area": "Kénitra", "addr": "Kénitra", "hours": "Lun–Ven 8h30–20h · Sam 8h30–16h · Dim fermé", "quote": "", "svcTitle": "Nos services", "svc": [["Vidange + filtres", "Sur devis", "🛢️", "1 h"], ["Parallélisme", "Sur devis", "🛞", "45 min"], ["Diagnostic électronique", "Sur devis", "💻", "30 min"], ["Freins", "Sur devis", "🛑", "1 h"], ["Entretien complet", "Sur devis", "🔧", "2 h"]], "slots": ["08:30", "09:30", "10:30", "11:30", "14:00", "15:30", "17:00", "18:30"], "intro": "clients", "chip0": "🔧 Devis sur WhatsApp"};
+const $=s=>document.querySelector(s);
+document.documentElement.style.setProperty('--a',C.a);document.documentElement.style.setProperty('--a2',C.a2);if(C.bg)document.documentElement.style.setProperty('--bg',C.bg);if(C.ink)document.documentElement.style.setProperty('--ink',C.ink);if(C.line)document.documentElement.style.setProperty('--line',C.line);
+$('#dn').textContent=C.name;$('#nm').textContent=C.name;$('#mk').textContent=C.mk;$('#kick').textContent=C.kick;$('#h1').innerHTML=C.h1;$('#lead').textContent=C.lead;
+$('#chips').innerHTML=(C.chip0?`<div class="chip"><span>${C.chip0}</span></div>`:C.ig?`<div class="chip"><span>♡ ${C.ig}</span> abonnées</div>`:`<div class="chip"><span>★ ${C.rating}</span> · ${C.reviews} avis</div>`)+`<div class="chip">🕐 ${C.hoursShort}</div><div class="chip">📍 ${C.area}</div>`;
+$('#c1').textContent=C.mode=='food'?'Voir le menu':'Réserver';
+if(!C.quote)$('#revs').remove();else{$('#rq').textContent=C.quote;$('#rs').textContent='Avis client sur Google';}
+$('#info').innerHTML=`<div><b>📍</b>${C.addr}</div><div><b>🕐</b>${C.hours}</div><div><b>💬</b>Commandes et questions sur WhatsApp</div>`;
+let cart={};
+function money(n){return n+' DH'}
+if(C.mode=='food'){
+ let h=`<h2>Notre menu</h2><p class="sub">Menu d'exemple · ajoutez, puis envoyez la commande sur WhatsApp</p><div class="tabs">`+C.cats.map((c,i)=>`<button class="${i?'':'on'}" data-t="${i}">${c.t}</button>`).join('')+`</div>`;
+ C.cats.forEach((c,i)=>{h+=`<div class="cat" id="cat${i}"><h3>${c.t}</h3>`+c.it.map((x,j)=>`<div class="it" id="it${i}_${j}"><div class="ic">${x[2]||c.e}</div><div class="n"><b>${x[0]}</b><small>${x[3]||''}</small></div><div class="pr">${money(x[1])}<i>exemple</i></div><button class="add" data-a="${i}_${j}">+</button></div>`).join('')+`</div>`});
+ $('#main').innerHTML=h;
+ document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{const k=b.dataset.a;cart[k]=(cart[k]||0)+1;$('#it'+k).classList.add('sel');b.textContent=cart[k];upd()});
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');scrollTo({top:$('#cat'+b.dataset.t).offsetTop-120,behavior:'smooth'})});
+}else{
+ let h=`<h2>${C.svcTitle}</h2><p class="sub">Choisissez une ou plusieurs prestations</p><div class="cat">`+C.svc.map((x,j)=>`<div class="it" id="sv${j}" data-s="${j}"><div class="ic">${x[2]}</div><div class="n"><b>${x[0]}</b><small>${x[3]}</small></div><div class="pr">${x[1]}<i>exemple</i></div><div class="ck">✓</div></div>`).join('')+`</div>`;
+ const D=['Auj.','Demain','Mer','Jeu','Ven','Sam'],N=['21 déc','22 déc','23 déc','24 déc','25 déc','26 déc'];
+ h+=`<h2>Quand venir ?</h2><p class="sub">Choisissez un jour et un créneau</p><div class="days">`+D.map((d,i)=>`<button data-d="${i}">${d}<small>${N[i]}</small></button>`).join('')+`</div><div class="slots" style="margin-top:6px">`+C.slots.map(s=>`<button>${s}</button>`).join('')+`</div><div class="inp"><input id="who" placeholder="Votre prénom"></div>`;
+ $('#main').innerHTML=h;
+ document.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const k=e.dataset.s;cart[k]=!cart[k];e.classList.toggle('sel',!!cart[k]);upd()});
+ document.querySelectorAll('.days button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.days button').forEach(x=>x.classList.remove('on'));b.classList.add('on');C._d=b.textContent.replace(/(\D+)(\d.*)/,'$1 $2');upd()});
+ document.querySelectorAll('.slots button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slots button').forEach(x=>x.classList.remove('on'));b.classList.add('on');C._s=b.textContent;upd()});
+}
+function lines(){if(C.mode=='food')return Object.entries(cart).map(([k,q])=>{const[i,j]=k.split('_');const x=C.cats[i].it[j];return{n:x[0],q,p:x[1]*q}});return Object.entries(cart).filter(e=>e[1]).map(([k])=>({n:C.svc[k][0],q:1,p:0}))}
+function upd(){const L=lines();const n=L.reduce((a,b)=>a+b.q,0);$('#bar').classList.toggle('show',n>0);
+ if(C.mode=='food'){$('#bl').innerHTML=`Ma commande<span>${n}</span>`;$('#br').textContent=money(L.reduce((a,b)=>a+b.p,0))}
+ else{$('#bl').innerHTML=`Ma réservation<span>${n}</span>`;$('#br').textContent=(C._d?C._d.split(' ')[0]:'')+(C._s?' · '+C._s:'')+'  →'}}
+let mode='À emporter';
+$('#bar').onclick=()=>{render();$('#sheet').classList.add('open')};
+$('#sheet').onclick=e=>{if(e.target.id=='sheet')$('#sheet').classList.remove('open')};
+function render(step){const L=lines();let h='';
+ if(C.mode=='food'){const t=L.reduce((a,b)=>a+b.p,0);
+  if(!step){h=`<h4>Ma commande</h4>`+L.map(l=>`<div class="ln"><span>${l.q} × ${l.n}</span><b>${money(l.p)}</b></div>`).join('')+`<div class="tot"><span>Total</span><span>${money(t)}</span></div><div class="lab">Mode</div><div class="seg">${['À emporter','Sur place','Livraison'].map(m=>`<button class="${m==mode?'on':''}" data-m="${m}">${m}</button>`).join('')}</div><input id="who2" placeholder="Votre prénom"><input id="tm" placeholder="Heure (ex. 20h30)"><button class="go dk" id="nx">Continuer</button>`}
+  else{h=`<h4>Votre message</h4><div class="lab">Envoyé à ${C.name} sur WhatsApp</div><div class="msg">${msg()}</div><button class="go">Envoyer sur WhatsApp</button>`}}
+ else{if(!step){h=`<h4>Ma réservation</h4>`+L.map(l=>`<div class="ln"><span>${l.n}</span><b>✓</b></div>`).join('')+`<div class="ln"><span>Jour</span><b>${C._d||'—'}</b></div><div class="ln"><span>Heure</span><b>${C._s||'—'}</b></div><div class="ln"><span>Nom</span><b>${($('#who')||{}).value||'—'}</b></div><button class="go dk" id="nx">Continuer</button>`}
+  else{h=`<h4>Votre message</h4><div class="lab">Envoyé à ${C.name} sur WhatsApp</div><div class="msg">${msg()}</div><button class="go">Envoyer sur WhatsApp</button>`}}
+ $('#pan').innerHTML=h;
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;C._w=($('#who2')||{}).value;C._t=($('#tm')||{}).value;render();if(C._w)$('#who2').value=C._w;if(C._t)$('#tm').value=C._t});
+ const nx=$('#nx');if(nx)nx.onclick=()=>{C._w=($('#who2')||$('#who')||{}).value;C._t=($('#tm')||{}).value;render(1)}}
+function msg(){const L=lines();
+ if(C.mode=='food')return `Bonjour ${C.name} 👋\nJe voudrais commander :\n`+L.map(l=>`• ${l.q} × ${l.n} (${money(l.p)})`).join('\n')+`\nTotal : ${money(L.reduce((a,b)=>a+b.p,0))}\nMode : ${mode}\nHeure : ${C._t||'dès que possible'}\nNom : ${C._w||''}`;
+ return `Bonjour ${C.name} 👋\nJe voudrais réserver :\n`+L.map(l=>`• ${l.n}`).join('\n')+`\nJour : ${C._d||''}\nHeure : ${C._s||''}\nNom : ${C._w||''}`}
+</script></body></html>
